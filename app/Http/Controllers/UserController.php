@@ -58,7 +58,18 @@ class UserController extends Controller
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8'],
-            'role'     => ['required', 'string', Rule::in(['admin', 'user', 'manager'])],
+            'role'     => [
+                'required',
+                'string',
+                Rule::in([
+                    'administrator',
+                    'admin',
+                    'kepala_Hidrologi',
+                    'Pengamat_PCH',
+                    'Pengamat_PDA',
+                    'Pengunjung',
+                ]),
+            ],
         ]);
 
         try {
@@ -104,7 +115,18 @@ class UserController extends Controller
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'string', 'min:8'], // Password opsional saat update
-            'role'     => ['required', 'string', Rule::in(['admin', 'user', 'manager'])],
+            'role'     => [
+                'required',
+                'string',
+                Rule::in([
+                    'administrator',
+                    'admin',
+                    'kepala_Hidrologi',
+                    'Pengamat_PCH',
+                    'Pengamat_PDA',
+                    'Pengunjung',
+                ]),
+            ],
         ]);
 
         try {
